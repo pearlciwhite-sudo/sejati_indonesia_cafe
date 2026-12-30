@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sejati Indonesia Cafe | Taman Pohon Jati & Pizza Tungku Kayu Bakar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Partikel Kunang-kunang -->
+  <div id="fireflies-container" class="fireflies-container" aria-hidden="true"></div>
+
+  <!-- Navbar Sticky Glassmorphism -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <div class="brand-text">
+          <span class="brand-title">Sejati Indonesia</span>
+          <span class="brand-subtitle">Cafe & Wood-Fired Kitchen</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="menu.html">Daftar Menu</a>
+        <a href="#gacha">Gacha Menu</a>
+        <a href="#reservasi">Reservasi</a>
+        <a href="#lokasi">Lokasi</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-btn" id="open-cart-btn" aria-label="Buka Keranjang Pesanan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-label">Pesanan</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-badges">
+          <span class="badge-pill badge-garden">🌳 Suasana Taman Pohon Jati</span>
+          <span class="badge-pill status-pill" id="store-status">Memeriksa jam operasional...</span>
+        </div>
+
+        <h1 class="hero-title">
+          Hangatnya <span class="gold-shimmer-text">Pizza Tungku</span><br />
+          Di Bawah Rindang <span class="gold-shimmer-text">Pohon Jati</span>
+        </h1>
+
+        <p class="hero-description">
+          Nikmati perpaduan cita rasa artisan pizza panggang kayu bakar, hidangan Nusantara pilihan,
+          dan seduhan 100% kopi Sumatera dalam suasana semi-outdoor yang tenang dan asri.
+        </p>
+
+        <div class="hero-cta">
+          <a href="menu.html" class="btn btn-primary">Jelajahi Daftar Menu</a>
+          <a href="#reservasi" class="btn btn-outline">Reservasi Meja</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">🔥</span>
+            <div>
+              <strong>Tungku Kayu Bakar</strong>
+              <span>Aroma smoky autentik</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">☕</span>
+            <div>
+              <strong>100% Kopi Sumatera</strong>
+              <span>Biji pilihan sangrai segar</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">🍃</span>
+            <div>
+              <strong>Semi-Outdoor Luas</strong>
+              <span>Nyaman untuk keluarga & grup</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mesin Spin Gacha Menu -->
+    <section class="section gacha-section" id="gacha">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Bingung Mau Pesan Apa?</span>
+          <h2 class="section-title">Mesin <span class="gold-shimmer-text">Spin Gacha</span> Menu</h2>
+          <p class="section-subtitle">
+            Putar 3 gulungan keberuntungan untuk mendapatkan kombinasi Makanan, Minuman, dan Snack rekomendasi kami hari ini.
+          </p>
+        </div>
+
+        <div class="gacha-machine leaf-card reveal">
+          <div class="gacha-reels">
+            <div class="reel-card">
+              <div class="reel-label">Makanan</div>
+              <div class="reel-window" id="reel-food">
+                <div class="reel-item-name">Tekan Putar</div>
+                <div class="reel-item-price">---</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline gacha-add-btn" id="add-reel-food" disabled>+ Pilih</button>
+            </div>
+
+            <div class="reel-card">
+              <div class="reel-label">Minuman</div>
+              <div class="reel-window" id="reel-drink">
+                <div class="reel-item-name">Tekan Putar</div>
+                <div class="reel-item-price">---</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline gacha-add-btn" id="add-reel-drink" disabled>+ Pilih</button>
+            </div>
+
+            <div class="reel-card">
+              <div class="reel-label">Snack</div>
+              <div class="reel-window" id="reel-snack">
+                <div class="reel-item-name">Tekan Putar</div>
+                <div class="reel-item-price">---</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline gacha-add-btn" id="add-reel-snack" disabled>+ Pilih</button>
+            </div>
+          </div>
+
+          <div class="gacha-controls">
+            <button type="button" class="btn btn-primary btn-spin" id="spin-gacha-btn">
+              🎲 Putar Gacha Menu
+            </button>
+            <button type="button" class="btn btn-outline" id="add-all-gacha-btn" disabled>
+              + Tambah Semua ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Favorit Pengunjung -->
+    <section class="section favorites-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Pilihan Terpopuler</span>
+          <h2 class="section-title">Menu <span class="gold-shimmer-text">Favorit Pengunjung</span></h2>
+          <p class="section-subtitle">
+            Tiga hidangan ikonik yang paling sering dipesan di Sejati Indonesia Cafe.
+          </p>
+        </div>
+
+        <div class="menu-grid" id="favorites-grid">
+          <!-- Dirender secara dinamis dari script.js -->
+        </div>
+
+        <div class="section-footer-cta reveal">
+          <a href="menu.html" class="btn btn-outline">Lihat Semua Menu Lengkap &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengalaman Bersantap -->
+    <section class="section experience-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Mengapa Sejati Indonesia?</span>
+          <h2 class="section-title">Pengalaman <span class="gold-shimmer-text">Bersantap</span></h2>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card leaf-card reveal">
+            <div class="exp-icon" aria-hidden="true">🪵</div>
+            <h3>Arsitektur Taman Jati</h3>
+            <p>
+              Bangunan bernuansa kayu jati alami yang menyatu dengan pepohonan rindang, menghadirkan udara sejuk dan pencahayaan hangat di malam hari.
+            </p>
+          </article>
+
+          <article class="experience-card leaf-card reveal">
+            <div class="exp-icon" aria-hidden="true">🍕</div>
+            <h3>Adonan Fermentasi Alami</h3>
+            <p>
+              Setiap loyang pizza dipanggang langsung di dalam tungku bata kayu bakar bersuhu tinggi sehingga pinggirannya renyah dan bagian dalamnya tetap lembut.
+            </p>
+          </article>
+
+          <article class="experience-card leaf-card reveal">
+            <div class="exp-icon" aria-hidden="true">🎶</div>
+            <h3>Suasana Hangat & Luas</h3>
+            <p>
+              Dilengkapi area duduk indoor ber-AC, teras semi-outdoor, serta meja rombongan untuk acara kumpul keluarga, ulang tahun, maupun santai sore.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Reservasi Meja Interaktif -->
+    <section class="section reservation-section" id="reservasi">
+      <div class="container">
+        <div class="reservation-wrapper leaf-card reveal">
+          <div class="reservation-info">
+            <span class="section-kicker">Pesan Tempat Lebih Awal</span>
+            <h2 class="section-title">Reservasi <span class="gold-shimmer-text">Meja</span></h2>
+            <p>
+              Pastikan meja terbaik Anda di bawah rindang pohon jati sudah siap saat Anda tiba. Pilih jumlah tamu dan kami akan merekomendasikan tipe meja yang paling pas.
+            </p>
+
+            <div class="table-recommendation-box" id="table-recommendation">
+              <div class="rec-label">Rekomendasi Tipe Meja:</div>
+              <div class="rec-title" id="rec-table-title">Meja Intim (2 Orang)</div>
+              <div class="rec-desc" id="rec-table-desc">Cocok untuk pasangan atau bersantai berdua di dekat taman jati.</div>
+            </div>
+          </div>
+
+          <form class="reservation-form" id="reservation-form">
+            <div class="form-group">
+              <label for="res-name">Nama Lengkap</label>
+              <input type="text" id="res-name" required placeholder="Contoh: Budi Santoso" />
+            </div>
+
+            <div class="form-group">
+              <label>Jumlah Tamu</label>
+              <div class="guest-chips" id="guest-chips">
+                <button type="button" class="guest-chip active" data-guests="2">2 Orang</button>
+                <button type="button" class="guest-chip" data-guests="4">4 Orang</button>
+                <button type="button" class="guest-chip" data-guests="6">6 Orang</button>
+                <button type="button" class="guest-chip" data-guests="8">8 Orang</button>
+                <button type="button" class="guest-chip" data-guests="10+">10+ Rombongan</button>
+              </div>
+              <div class="custom-guests-wrap hidden" id="custom-guests-wrap">
+                <label for="res-custom-guests">Masukkan jumlah rombongan:</label>
+                <input type="number" id="res-custom-guests" min="10" max="100" value="12" placeholder="Misal: 15" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="res-date">Tanggal</label>
+                <input type="date" id="res-date" required />
+              </div>
+              <div class="form-group">
+                <label for="res-time">Jam Kedatangan</label>
+                <input type="time" id="res-time" required min="11:00" max="23:30" value="19:00" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="res-area">Area Duduk Pilihan</label>
+              <select id="res-area">
+                <option value="Semi-Outdoor Taman Jati">Semi-Outdoor Taman Jati</option>
+                <option value="Outdoor Bawah Pohon Jati">Outdoor Bawah Pohon Jati</option>
+                <option value="Indoor Ber-AC">Indoor Ber-AC</option>
+                <option value="Area Pendopo Rombongan">Area Pendopo Rombongan</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              📲 Kirim Reservasi via WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokasi & Fasilitas -->
+    <section class="section location-section" id="lokasi">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Kunjungi Kami</span>
+          <h2 class="section-title">Lokasi & <span class="gold-shimmer-text">Fasilitas</span></h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-info leaf-card reveal">
+            <div class="info-block">
+              <h3>Alamat Kafe</h3>
+              <p>Jl. Eka Resmi, Gedung Johor, Kec. Medan Johor, Kota Medan, Sumatera Utara</p>
+            </div>
+
+            <div class="info-block">
+              <h3>Jam Operasional</h3>
+              <p>Setiap Hari: <strong>11.00 - 24.00 WIB</strong></p>
+            </div>
+
+            <div class="info-block">
+              <h3>Fasilitas Lengkap</h3>
+              <ul class="facilities-list">
+                <li>📶 Free Wi-Fi Berkecepatan Tinggi</li>
+                <li>🕌 Mushola Bersih & Nyaman</li>
+                <li>🅿️ Area Parkir Mobil & Motor Luas</li>
+                <li>🔌 Stopkontak di Setiap Area Meja</li>
+                <li>👨‍👩‍👧‍👦 Area Ramah Keluarga & Anak</li>
+              </ul>
+            </div>
+
+            <div class="location-actions">
+              <a
+                href="https://maps.app.goo.gl/Yc2KWSc3RTbJQGSMA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                📍 Buka Google Maps
+              </a>
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20Sejati%20Indonesia%20Cafe%2C%20saya%20ingin%20bertanya%20mengenai%20lokasi%20dan%20ketersediaan%20meja."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                💬 Chat WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="location-map leaf-card reveal">
+            <iframe
+              title="Peta Lokasi Sejati Indonesia Cafe"
+              src="https://maps.google.com/maps?q=Jl.+Eka+Resmi+Medan+Johor+Sumatera+Utara&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-title">Sejati Indonesia Cafe</strong>
+        <p class="footer-note">Taman Pohon Jati & Pizza Tungku Kayu Bakar • Medan Johor, Sumatera Utara</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Daftar Menu</a>
+        <a href="#reservasi">Reservasi</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Sejati Indonesia Cafe. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Overlay & Sidebar Keranjang Belanja -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Keranjang Belanja">
+    <div class="cart-header">
+      <h2>Keranjang Pesanan</h2>
+      <button type="button" class="close-cart-btn" id="close-cart-btn" aria-label="Tutup Keranjang">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cart-items">
+      <!-- Dirender via JS -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Estimasi Total</span>
+        <strong id="cart-total">Rp 0</strong>
+      </div>
+
+      <div class="cart-checkout-form">
+        <input type="text" id="checkout-name" placeholder="Nama Pemesan *" />
+        <select id="checkout-service">
+          <option value="Dine-In (Makan di Tempat)">Dine-In (Makan di Tempat)</option>
+          <option value="Takeaway (Bawa Pulang)">Takeaway (Bawa Pulang)</option>
+        </select>
+        <textarea id="checkout-notes" rows="2" placeholder="Catatan pesanan (misal: tanpa pedas, es sedikit)..."></textarea>
+        <button type="button" class="btn btn-primary btn-block" id="checkout-wa-btn">
+          Checkout via WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
